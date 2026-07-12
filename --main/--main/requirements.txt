@@ -1,0 +1,24 @@
+# Web框架
+Flask==3.0.0
+Flask-SocketIO==5.3.6
+python-socketio==5.10.0
+python-engineio==4.8.0
+
+# 数据库
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.23
+
+# 缓存与消息队列
+redis==5.0.1
+
+# 限流
+flask-limiter==3.5.0
+limits==3.6.0
+
+# 异步服务器
+gevent==23.9.1
+gevent-websocket==0.10.1
+greenlet==3.0.1
+
+# 工具
+python-dotenv==1.0.0

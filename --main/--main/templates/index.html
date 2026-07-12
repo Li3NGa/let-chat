@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="匿名实时聊天室">
+<title>匿名聊天室</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+<div class="chat-container">
+    <header class="chat-header">
+        <div class="header-left">
+            <h1>💬 匿名聊天室</h1>
+            <div class="connection-status" id="status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">连接中...</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="online-info">
+                <span class="online-dot"></span>
+                在线: <span id="onlineCount">0</span>
+            </div>
+            <button class="btn btn-secondary" onclick="openSettings()">⚙ 设置</button>
+        </div>
+    </header>
+
+    <div id="messages" class="messages-container"></div>
+
+    <div id="systemToast" class="toast hidden"></div>
+
+    <footer class="chat-footer">
+        <div class="emoji-bar">
+            <button class="emoji-btn" onclick="insertEmoji('😀')">😀</button>
+            <button class="emoji-btn" onclick="insertEmoji('😂')">😂</button>
+            <button class="emoji-btn" onclick="insertEmoji('❤️')">❤️</button>
+            <button class="emoji-btn" onclick="insertEmoji('👍')">👍</button>
+            <button class="emoji-btn" onclick="insertEmoji('🎉')">🎉</button>
+            <button class="emoji-btn" onclick="insertEmoji('🔥')">🔥</button>
+        </div>
+        <div class="input-area">
+            <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="输入消息 (Enter 发送)..." 
+                maxlength="500"
+                autocomplete="off"
+            >
+            <button class="btn btn-primary" id="sendBtn" onclick="sendMessage()">发送</button>
+        </div>
+        <div class="input-hint">
+            <span id="charCount">0/500</span>
+            <span id="currentUser">昵称: 加载中...</span>
+        </div>
+    </footer>
+</div>
+
+<!-- 设置弹窗 -->
+<div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>设置</h3>
+            <button class="close-btn" onclick="closeSettings()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="setting-item">
+                <label>当前昵称</label>
+                <div class="nickname-input">
+                    <input type="text" id="nicknameInput" maxlength="16" placeholder="输入新昵称">
+                    <button class="btn btn-primary" onclick="changeNickname()">修改</button>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>房间</label>
+                <div class="room-input">
+                    <input type="text" id="roomInput" placeholder="房间ID" value="default">
+                    <button class="btn btn-primary" onclick="joinRoom()">进入</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/chat.js"></script>
+</body>
+</html>
